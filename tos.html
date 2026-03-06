@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zephyr Scribe - Expert Content Creation & Brand Storytelling</title>
+  <meta name="description" content="Elevate your brand with Zephyr Scribe. We specialize in copywriting, content strategy, editing, proofreading, and brand storytelling.">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root {
+      /* Colors */
+      --color-primary-dark: oklch(0.34 0.16 270);
+      --color-primary: oklch(0.49 0.15 270);
+      --color-primary-light: oklch(0.69 0.15 270);
+      --color-surface: oklch(0.95 0.02 270);
+      --color-surface-highlight: oklch(0.98 0.01 270);
+      --color-surface-shadow: oklch(0.85 0.05 270);
+      --color-text-main: oklch(0.20 0.05 270);
+      --color-text-muted: oklch(0.40 0.05 270);
+
+      /* Typography */
+      --font-primary: 'Lato', system-ui, sans-serif;
+      --font-secondary: 'Playfair Display', serif;
+      
+      /* Spacing */
+      --spacing-section-vertical: 3rem;
+      --spacing-element-gap: 1.5rem;
+
+      /* Components */
+      --border-radius-base: 4px;
+      --shadow-medium: 0 4px 12px rgba(0,0,0,0.15);
+      --neomorphic-flat: 6px 6px 12px var(--color-surface-shadow), -6px -6px 12px var(--color-surface-highlight);
+      --neomorphic-pressed: inset 6px 6px 12px var(--color-surface-shadow), inset -6px -6px 12px var(--color-surface-highlight);
+    }
+
+    /* Base styles */
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-text-main);
+      background-color: var(--color-surface);
+      margin: 0;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-secondary);
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: var(--spacing-element-gap);
+      color: var(--color-primary-dark);
+    }
+
+    p {
+      margin-bottom: var(--spacing-element-gap);
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--color-primary-dark);
+    }
+
+    /* Utility Classes */
+    .container {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .container--narrow {
+      max-width: 800px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .section-padding {
+      padding-top: var(--spacing-section-vertical);
+      padding-bottom: var(--spacing-section-vertical);
+    }
+    
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border-radius: var(--border-radius-base);
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-primary);
+      font-size: 1rem;
+    }
+
+    .btn--primary {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.20);
+    }
+
+    .btn--outline {
+      border: 2px solid var(--color-primary);
+      background: transparent;
+      color: var(--color-primary);
+    }
+
+    .btn--outline:hover {
+      background: var(--color-primary);
+      color: var(--color-surface);
+      box-shadow: var(--shadow-medium);
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-flat);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header__container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap; 
+    }
+
+    .header__brand {
+      font-family: var(--font-secondary);
+      font-size: 1.8rem;
+      color: var(--color-primary-dark);
+      font-weight: 600;
+      margin: 0;
+      padding: 0.5rem 0;
+    }
+
+    .header__nav {
+      flex: 1; /* Allows nav to take available space */
+      display: flex;
+      justify-content: flex-end; /* Align to the right */
+      align-items: center;
+      gap: var(--spacing-element-gap);
+      flex-basis: 100%; /* Full width on mobile */
+      order: 3; /* Move to bottom on mobile */
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-surface-shadow);
+      margin-top: 1rem;
+    }
+
+    .header__nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: var(--spacing-element-gap);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .header__nav-link {
+      color: var(--color-text-main);
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .header__nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .header__cta {
+      padding: 0.5rem 0;
+      order: 2; /* Place after brand on mobile */
+      margin-left: auto; /* Push to the right on mobile if not enough space */
+    }
+
+    @media (min-width: 768px) {
+      .header__nav {
+        flex-basis: auto;
+        order: initial;
+        padding-top: 0;
+        border-top: none;
+        margin-top: 0;
+      }
+      .header__cta {
+        margin-left: var(--spacing-element-gap);
+        order: initial;
+      }
+      .header__container {
+        flex-wrap: nowrap;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      color: var(--color-surface);
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero__content {
+      padding: var(--spacing-section-vertical) 1rem 0;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__heading {
+      color: var(--color-surface);
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero__subheading {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .hero__cta {
+      margin-bottom: var(--spacing-section-vertical);
+    }
+
+    .hero__image-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 50%; /* Aspect ratio 2:1 (640/1280) */
+      overflow: hidden;
+    }
+
+    .hero__image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s ease-out;
+      transform: scale(1.0);
+    }
+    
+    .hero__image:hover {
+        transform: scale(1.05); /* Subtle zoom effect on hover */
+    }
+
+    @media (min-width: 768px) {
+      .hero__heading {
+        font-size: 4rem;
+      }
+      .hero__subheading {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* About Section */
+    .about-section__content {
+      box-shadow: var(--neomorphic-pressed);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap) * 2;
+      background-color: var(--color-surface);
+      text-align: center;
+      max-width: 66%;
+      margin: var(--spacing-section-vertical) auto;
+      transition: all 0.3s ease;
+    }
+    
+    .about-section__content:hover {
+      box-shadow: inset 4px 4px 8px var(--color-surface-shadow), inset -4px -4px 8px var(--color-surface-highlight);
+    }
+
+    .about-section__heading {
+      color: var(--color-primary-dark);
+    }
+
+    /* Services Section */
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-element-gap) * 2;
+      margin-top: var(--spacing-section-vertical);
+    }
+
+    @media (min-width: 600px) {
+      .services__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .services__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-flat);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap);
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+      transform: translateY(-4px);
+    }
+
+    .service-card__icon-wrapper {
+      width: 96px; /* 64px + padding/border */
+      height: 96px;
+      border: 2px solid var(--color-primary);
+      border-radius: 50%;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: var(--spacing-element-gap);
+      flex-shrink: 0;
+      transition: border-color 0.3s ease;
+    }
+    
+    .service-card:hover .service-card__icon-wrapper {
+      border-color: var(--color-primary-dark);
+    }
+
+    .service-card__icon {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .service-card__title {
+      font-family: var(--font-secondary);
+      color: var(--color-primary-dark);
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .service-card__description {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      flex-grow: 1;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      background-color: var(--color-surface-highlight);
+      padding: var(--spacing-section-vertical) 0;
+    }
+
+    .testimonials__heading {
+      text-align: center;
+      margin-bottom: var(--spacing-section-vertical);
+      color: var(--color-primary-dark);
+    }
+
+    .carousel-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: var(--neomorphic-pressed);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap);
+      background-color: var(--color-surface);
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -1rem; /* Adjust for padding on individual cards */
+    }
+
+    .testimonial-card-wrapper {
+      flex: 0 0 100%; /* Each card takes full width */
+      scroll-snap-align: center;
+      padding: 0 1rem;
+      box-sizing: border-box; /* Include padding in width calculation */
+    }
+
+    .testimonial-card {
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-flat);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap) * 1.5;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 250px; /* Ensure consistent height */
+    }
+
+    .testimonial-card__quote {
+      font-style: italic;
+      margin-bottom: var(--spacing-element-gap);
+      color: var(--color-text-main);
+      font-size: 1.1rem;
+    }
+
+    .testimonial-card__author {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .testimonial-card__role {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .carousel-nav-dots {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--spacing-element-gap);
+      gap: 0.75rem;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--color-surface-shadow);
+      cursor: pointer;
+      box-shadow: var(--neomorphic-flat);
+      transition: all 0.3s ease;
+    }
+
+    .carousel-dot--active {
+      background-color: var(--color-primary);
+      box-shadow: var(--neomorphic-pressed);
+      transform: scale(1.1);
+    }
+    
+    /* Contact Section */
+    .contact-form-wrapper {
+      max-width: 66%;
+      margin: 0 auto;
+      padding: var(--spacing-section-vertical) 0;
+      text-align: center;
+    }
+
+    .contact-form__heading {
+      color: var(--color-primary-dark);
+    }
+
+    .contact-form__field-group {
+      margin-bottom: var(--spacing-element-gap);
+      text-align: left;
+    }
+
+    .contact-form__input,
+    .contact-form__textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: var(--border-radius-base);
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-pressed);
+      color: var(--color-text-main);
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box; /* Include padding in width */
+    }
+
+    .contact-form__input:focus,
+    .contact-form__textarea:focus {
+      outline: none;
+      box-shadow: inset 4px 4px 8px var(--color-surface-shadow), inset -4px -4px 8px var(--color-primary-light);
+    }
+    
+    .contact-form__textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .contact-info {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--color-surface-shadow);
+        color: var(--color-text-muted);
+    }
+
+    .contact-info p {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-primary-dark); /* Dark background for contrast */
+      color: var(--color-surface); /* Light text on dark background */
+      padding: var(--spacing-element-gap) * 1.5 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: auto; /* Push footer to the bottom */
+      box-shadow: var(--neomorphic-flat); /* Footer also gets neomorphic style */
+    }
+
+    .footer p {
+      margin: 0.5rem 0;
+      line-height: normal;
+    }
+
+    .footer a {
+      color: var(--color-surface-highlight);
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--color-primary-light);
+    }
+
+    /* Cookie Consent */
+    .cookie-consent {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--color-text-main); /* Dark background for visibility */
+      color: var(--color-surface);
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .cookie-consent p {
+      margin: 0 0 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .cookie-consent__button {
+      padding: 0.7rem 1.5rem;
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      border: none;
+      border-radius: var(--border-radius-base);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      font-family: var(--font-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .cookie-consent__button:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-1px);
+    }
+    
+    @media (min-width: 768px) {
+        .cookie-consent {
+            flex-direction: row;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .cookie-consent p {
+            margin: 0;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__container">
+      <a href="#" class="header__brand">Zephyr Scribe</a>
+      <nav class="header__nav" aria-label="Main navigation">
+        <ul class="header__nav-list">
+          <li><a href="#about" class="header__nav-link">About</a></li>
+          <li><a href="#services" class="header__nav-link">Services</a></li>
+          <li><a href="#testimonials" class="header__nav-link">Testimonials</a></li>
+        </ul>
+      </nav>
+      <div class="header__cta">
+        <a href="#contact" class="btn btn--outline">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+<main>
+<style>
+  #zephyrscribe-terms-and-conditions {
+    padding-top: 7rem;
+  }
+</style>
+<section id="zephyrscribe-terms-and-conditions">
+    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 2rem;">Terms and Conditions for ZephyrScribe</h2>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Welcome to ZephyrScribe. These Terms and Conditions govern your use of our online platform and the services we offer. By accessing or using our services, you agree to be bound by these Terms and Conditions. Please read them carefully.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">1. Acceptance of Terms</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">By accessing and using our website and services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions, our Privacy Policy, and all applicable laws and regulations. If you do not agree to these Terms, you must not use our services.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">2. Services Provided</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">ZephyrScribe specializes in content creation services, including but not limited to: copywriting, content strategy, editing, proofreading, and brand storytelling. The specific scope of services for each client will be outlined in a separate agreement or project brief.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">3. Client Responsibilities</h3>
+    <ul style="list-style-type: disc; margin-left: 2rem; margin-bottom: 1.5rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Provide accurate and complete information necessary for the execution of services.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Ensure that all provided materials (text, images, data) comply with applicable laws and do not infringe on any third-party rights.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.5rem;">Review and approve drafts and final deliverables in a timely manner as defined in project agreements.</li>
+    </ul>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">4. Payment Terms</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Payment terms for services will be agreed upon individually with each client and outlined in a specific service agreement or invoice. All fees are quoted in USD unless otherwise specified. Failure to make timely payments may result in the suspension or termination of services.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">5. Intellectual Property</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">Upon full payment for services rendered, ownership of the final content provided by ZephyrScribe will be transferred to the client. ZephyrScribe retains the right to use portions of the completed work for portfolio and promotional purposes, unless otherwise agreed upon in writing.</p>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">All content, trademarks, logos, and materials on our website, excluding client-provided materials, are the property of ZephyrScribe and are protected by intellectual property laws. You may not reproduce, distribute, or create derivative works from any content on our site without our express written permission.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">6. Confidentiality</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">ZephyrScribe agrees to keep all client information and project details confidential, using such information only for the purpose of providing the agreed-upon services. Clients are also expected to maintain the confidentiality of any proprietary information shared by ZephyrScribe.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">7. Limitation of Liability</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">ZephyrScribe will perform its services with reasonable skill and care. However, we do not guarantee specific results or outcomes from the use of our services. In no event shall ZephyrScribe be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of, or inability to access or use, our services.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">8. Indemnification</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">You agree to indemnify and hold harmless ZephyrScribe, its directors, employees, and agents, from and against any and all claims, damages, obligations, losses, liabilities, costs, or debt, and expenses (including but not limited to attorney's fees), resulting from or arising out of your use of our services, or a breach of these Terms.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">9. Termination</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">We may terminate or suspend your access to our services immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">10. Governing Law</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">These Terms shall be governed and construed in accordance with the laws of the State of New York, United States, without regard to its conflict of law provisions.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">11. Changes to Terms</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will indicate that changes have been made to these Terms by updating the "Last Updated" date. Your continued use of our services after any such changes constitutes your acceptance of the new Terms.</p>
+
+    <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">12. Contact Information</h3>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">If you have any questions about these Terms and Conditions, please contact us at:</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">ZephyrScribe</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">1613 Eastern Parkway</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">New York, New York, 11233</p>
+    <p style="font-size: 1rem; margin-bottom: 1.5rem;">USA</p>
+
+    <p style="font-size: 0.875rem; text-align: center; margin-top: 3rem;">Last Updated: [Current Date]</p>
+</section>
+</main>
+<footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Zephyr Scribe. All rights reserved.</p>
+      <p>
+        <a href="./privacy.html">Privacy Policy</a> | 
+        <a href="./tos.html">Terms of Service</a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="cookieConsentBanner" class="cookie-consent" style="display: none;">
+    <p>We use cookies to enhance your browsing experience and analyze our traffic. By clicking "Accept", you consent to our use of cookies.</p>
+    <button id="acceptCookies" class="cookie-consent__button">Accept</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Carousel Logic
+      const carouselTrack = document.querySelector('.carousel-track');
+      const testimonialCards = document.querySelectorAll('.testimonial-card-wrapper');
+      const navDotsContainer = document.querySelector('.carousel-nav-dots');
+      let currentIndex = 0;
+      const uniqueId = Math.random().toString(36).substring(2, 15); 
+      const consentCookieName = `consent_${uniqueId}`;
+
+      if (carouselTrack && testimonialCards.length > 0) {
+        testimonialCards.forEach((_, index) => {
+          const dot = document.createElement('span');
+          dot.classList.add('carousel-dot');
+          if (index === 0) dot.classList.add('carousel-dot--active');
+          dot.addEventListener('click', () => {
+            scrollToSlide(index);
+          });
+          navDotsContainer.appendChild(dot);
+        });
+
+        function scrollToSlide(index) {
+          carouselTrack.scrollTo({
+            left: index * carouselTrack.offsetWidth,
+            behavior: 'smooth'
+          });
+          updateDots(index);
+          currentIndex = index;
+        }
+
+        function updateDots(index) {
+          document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+            dot.classList.toggle('carousel-dot--active', i === index);
+          });
+        }
+
+        carouselTrack.addEventListener('scroll', () => {
+          const newIndex = Math.round(carouselTrack.scrollLeft / carouselTrack.offsetWidth);
+          if (newIndex !== currentIndex) {
+            updateDots(newIndex);
+            currentIndex = newIndex;
+          }
+        });
+
+        // Optional: Auto-advance (uncomment to enable)
+        // setInterval(() => {
+        //   let nextIndex = (currentIndex + 1) % testimonialCards.length;
+        //   scrollToSlide(nextIndex);
+        // }, 5000); // Change slide every 5 seconds
+      }
+
+      // Cookie Consent Logic
+      const cookieConsentBanner = document.getElementById('cookieConsentBanner');
+      const acceptCookiesButton = document.getElementById('acceptCookies');
+
+      // Check if consent has been given
+      if (localStorage.getItem(consentCookieName) !== 'accepted') {
+        cookieConsentBanner.style.display = 'flex'; // Show banner
+      }
+
+      acceptCookiesButton.addEventListener('click', function() {
+        localStorage.setItem(consentCookieName, 'accepted');
+        cookieConsentBanner.style.display = 'none'; // Hide banner
+      });
+    });
+  </script>
+</body>
+</html>

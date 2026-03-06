@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zephyr Scribe - Expert Content Creation & Brand Storytelling</title>
+  <meta name="description" content="Elevate your brand with Zephyr Scribe. We specialize in copywriting, content strategy, editing, proofreading, and brand storytelling.">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root {
+      /* Colors */
+      --color-primary-dark: oklch(0.34 0.16 270);
+      --color-primary: oklch(0.49 0.15 270);
+      --color-primary-light: oklch(0.69 0.15 270);
+      --color-surface: oklch(0.95 0.02 270);
+      --color-surface-highlight: oklch(0.98 0.01 270);
+      --color-surface-shadow: oklch(0.85 0.05 270);
+      --color-text-main: oklch(0.20 0.05 270);
+      --color-text-muted: oklch(0.40 0.05 270);
+
+      /* Typography */
+      --font-primary: 'Lato', system-ui, sans-serif;
+      --font-secondary: 'Playfair Display', serif;
+      
+      /* Spacing */
+      --spacing-section-vertical: 3rem;
+      --spacing-element-gap: 1.5rem;
+
+      /* Components */
+      --border-radius-base: 4px;
+      --shadow-medium: 0 4px 12px rgba(0,0,0,0.15);
+      --neomorphic-flat: 6px 6px 12px var(--color-surface-shadow), -6px -6px 12px var(--color-surface-highlight);
+      --neomorphic-pressed: inset 6px 6px 12px var(--color-surface-shadow), inset -6px -6px 12px var(--color-surface-highlight);
+    }
+
+    /* Base styles */
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-text-main);
+      background-color: var(--color-surface);
+      margin: 0;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-secondary);
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: var(--spacing-element-gap);
+      color: var(--color-primary-dark);
+    }
+
+    p {
+      margin-bottom: var(--spacing-element-gap);
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--color-primary-dark);
+    }
+
+    /* Utility Classes */
+    .container {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .container--narrow {
+      max-width: 800px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .section-padding {
+      padding-top: var(--spacing-section-vertical);
+      padding-bottom: var(--spacing-section-vertical);
+    }
+    
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border-radius: var(--border-radius-base);
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-primary);
+      font-size: 1rem;
+    }
+
+    .btn--primary {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.20);
+    }
+
+    .btn--outline {
+      border: 2px solid var(--color-primary);
+      background: transparent;
+      color: var(--color-primary);
+    }
+
+    .btn--outline:hover {
+      background: var(--color-primary);
+      color: var(--color-surface);
+      box-shadow: var(--shadow-medium);
+      transform: translateY(-2px);
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-flat);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header__container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap; 
+    }
+
+    .header__brand {
+      font-family: var(--font-secondary);
+      font-size: 1.8rem;
+      color: var(--color-primary-dark);
+      font-weight: 600;
+      margin: 0;
+      padding: 0.5rem 0;
+    }
+
+    .header__nav {
+      flex: 1; /* Allows nav to take available space */
+      display: flex;
+      justify-content: flex-end; /* Align to the right */
+      align-items: center;
+      gap: var(--spacing-element-gap);
+      flex-basis: 100%; /* Full width on mobile */
+      order: 3; /* Move to bottom on mobile */
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-surface-shadow);
+      margin-top: 1rem;
+    }
+
+    .header__nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: var(--spacing-element-gap);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .header__nav-link {
+      color: var(--color-text-main);
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .header__nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .header__cta {
+      padding: 0.5rem 0;
+      order: 2; /* Place after brand on mobile */
+      margin-left: auto; /* Push to the right on mobile if not enough space */
+    }
+
+    @media (min-width: 768px) {
+      .header__nav {
+        flex-basis: auto;
+        order: initial;
+        padding-top: 0;
+        border-top: none;
+        margin-top: 0;
+      }
+      .header__cta {
+        margin-left: var(--spacing-element-gap);
+        order: initial;
+      }
+      .header__container {
+        flex-wrap: nowrap;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      color: var(--color-surface);
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero__content {
+      padding: var(--spacing-section-vertical) 1rem 0;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__heading {
+      color: var(--color-surface);
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero__subheading {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .hero__cta {
+      margin-bottom: var(--spacing-section-vertical);
+    }
+
+    .hero__image-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 50%; /* Aspect ratio 2:1 (640/1280) */
+      overflow: hidden;
+    }
+
+    .hero__image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s ease-out;
+      transform: scale(1.0);
+    }
+    
+    .hero__image:hover {
+        transform: scale(1.05); /* Subtle zoom effect on hover */
+    }
+
+    @media (min-width: 768px) {
+      .hero__heading {
+        font-size: 4rem;
+      }
+      .hero__subheading {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* About Section */
+    .about-section__content {
+      box-shadow: var(--neomorphic-pressed);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap) * 2;
+      background-color: var(--color-surface);
+      text-align: center;
+      max-width: 66%;
+      margin: var(--spacing-section-vertical) auto;
+      transition: all 0.3s ease;
+    }
+    
+    .about-section__content:hover {
+      box-shadow: inset 4px 4px 8px var(--color-surface-shadow), inset -4px -4px 8px var(--color-surface-highlight);
+    }
+
+    .about-section__heading {
+      color: var(--color-primary-dark);
+    }
+
+    /* Services Section */
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-element-gap) * 2;
+      margin-top: var(--spacing-section-vertical);
+    }
+
+    @media (min-width: 600px) {
+      .services__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .services__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-flat);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap);
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.20);
+      transform: translateY(-4px);
+    }
+
+    .service-card__icon-wrapper {
+      width: 96px; /* 64px + padding/border */
+      height: 96px;
+      border: 2px solid var(--color-primary);
+      border-radius: 50%;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: var(--spacing-element-gap);
+      flex-shrink: 0;
+      transition: border-color 0.3s ease;
+    }
+    
+    .service-card:hover .service-card__icon-wrapper {
+      border-color: var(--color-primary-dark);
+    }
+
+    .service-card__icon {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .service-card__title {
+      font-family: var(--font-secondary);
+      color: var(--color-primary-dark);
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .service-card__description {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      flex-grow: 1;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      background-color: var(--color-surface-highlight);
+      padding: var(--spacing-section-vertical) 0;
+    }
+
+    .testimonials__heading {
+      text-align: center;
+      margin-bottom: var(--spacing-section-vertical);
+      color: var(--color-primary-dark);
+    }
+
+    .carousel-container {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: var(--neomorphic-pressed);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap);
+      background-color: var(--color-surface);
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -1rem; /* Adjust for padding on individual cards */
+    }
+
+    .testimonial-card-wrapper {
+      flex: 0 0 100%; /* Each card takes full width */
+      scroll-snap-align: center;
+      padding: 0 1rem;
+      box-sizing: border-box; /* Include padding in width calculation */
+    }
+
+    .testimonial-card {
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-flat);
+      border-radius: var(--border-radius-base);
+      padding: var(--spacing-element-gap) * 1.5;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 250px; /* Ensure consistent height */
+    }
+
+    .testimonial-card__quote {
+      font-style: italic;
+      margin-bottom: var(--spacing-element-gap);
+      color: var(--color-text-main);
+      font-size: 1.1rem;
+    }
+
+    .testimonial-card__author {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .testimonial-card__role {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .carousel-nav-dots {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--spacing-element-gap);
+      gap: 0.75rem;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--color-surface-shadow);
+      cursor: pointer;
+      box-shadow: var(--neomorphic-flat);
+      transition: all 0.3s ease;
+    }
+
+    .carousel-dot--active {
+      background-color: var(--color-primary);
+      box-shadow: var(--neomorphic-pressed);
+      transform: scale(1.1);
+    }
+    
+    /* Contact Section */
+    .contact-form-wrapper {
+      max-width: 66%;
+      margin: 0 auto;
+      padding: var(--spacing-section-vertical) 0;
+      text-align: center;
+    }
+
+    .contact-form__heading {
+      color: var(--color-primary-dark);
+    }
+
+    .contact-form__field-group {
+      margin-bottom: var(--spacing-element-gap);
+      text-align: left;
+    }
+
+    .contact-form__input,
+    .contact-form__textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: var(--border-radius-base);
+      background-color: var(--color-surface);
+      box-shadow: var(--neomorphic-pressed);
+      color: var(--color-text-main);
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box; /* Include padding in width */
+    }
+
+    .contact-form__input:focus,
+    .contact-form__textarea:focus {
+      outline: none;
+      box-shadow: inset 4px 4px 8px var(--color-surface-shadow), inset -4px -4px 8px var(--color-primary-light);
+    }
+    
+    .contact-form__textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .contact-info {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--color-surface-shadow);
+        color: var(--color-text-muted);
+    }
+
+    .contact-info p {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--color-primary-dark); /* Dark background for contrast */
+      color: var(--color-surface); /* Light text on dark background */
+      padding: var(--spacing-element-gap) * 1.5 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: auto; /* Push footer to the bottom */
+      box-shadow: var(--neomorphic-flat); /* Footer also gets neomorphic style */
+    }
+
+    .footer p {
+      margin: 0.5rem 0;
+      line-height: normal;
+    }
+
+    .footer a {
+      color: var(--color-surface-highlight);
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--color-primary-light);
+    }
+
+    /* Cookie Consent */
+    .cookie-consent {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--color-text-main); /* Dark background for visibility */
+      color: var(--color-surface);
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .cookie-consent p {
+      margin: 0 0 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .cookie-consent__button {
+      padding: 0.7rem 1.5rem;
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      border: none;
+      border-radius: var(--border-radius-base);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      font-family: var(--font-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .cookie-consent__button:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-1px);
+    }
+    
+    @media (min-width: 768px) {
+        .cookie-consent {
+            flex-direction: row;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .cookie-consent p {
+            margin: 0;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__container">
+      <a href="#" class="header__brand">Zephyr Scribe</a>
+      <nav class="header__nav" aria-label="Main navigation">
+        <ul class="header__nav-list">
+          <li><a href="#about" class="header__nav-link">About</a></li>
+          <li><a href="#services" class="header__nav-link">Services</a></li>
+          <li><a href="#testimonials" class="header__nav-link">Testimonials</a></li>
+        </ul>
+      </nav>
+      <div class="header__cta">
+        <a href="#contact" class="btn btn--outline">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+<main>
+<style>
+  #privacy-policy-section {
+    padding-top: 7rem;
+  }
+</style>
+<section id="privacy-policy-section">
+    <h2 style="font-size: 1.875rem; font-weight: 700; margin-bottom: 1.5rem;">Privacy Policy of ZephyrScribe</h2>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">At ZephyrScribe, we are committed to protecting your privacy. This Privacy Policy outlines how our online platform collects, uses, and safeguards the information you provide when using our content creation services, including copywriting, content strategy, editing, proofreading, and brand storytelling. We aim to be transparent and compliant with data protection laws, including the GDPR.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Information We Collect</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">We collect information that helps us effectively provide our services and communicate with you. This may include:</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Personal Identification Information:</strong> Your name, email address, phone number, and company name when you express interest in our services, subscribe to our newsletter, or fill out a contact form.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Project-Related Information:</strong> Details about your content creation needs, briefs, drafts, and feedback shared during the course of a project.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Technical Data:</strong> Information about your device and how you interact with our site, such as IP address, browser type, operating system, referral sources, and pages visited. This data is collected through cookies and similar technologies.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">How We Use Your Information</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">The information we collect is used for the following purposes:</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>To Provide and Improve Services:</strong> To deliver our content creation services, manage your projects, fulfill our contractual obligations, and refine our service offerings.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Communication:</strong> To respond to your inquiries, send you project updates, invoices, and other service-related communications.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Marketing and Promotion:</strong> With your consent, to send you newsletters, promotional materials, or information about new services that may be of interest to you. You can opt out at any time.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Website Analytics:</strong> To understand how users interact with our site, allowing us to enhance user experience, website functionality, and content relevance.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Legal Compliance:</strong> To comply with applicable laws, regulations, and legal processes.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Data Sharing and Disclosure</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">ZephyrScribe values your trust and does not sell your personal data to third parties. We may share your information in limited circumstances:</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Service Providers:</strong> We may engage trusted third-party service providers (e.g., website hosting, analytics, payment processors) to assist us in operating our site and delivering our services. These providers are contractually bound to protect your data and only process it according to our instructions.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Legal Requirements:</strong> If required by law or in response to valid requests by public authorities (e.g., a court order or government agency).</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Business Transfers:</strong> In the event of a merger, acquisition, or asset sale, your personal data may be transferred to the acquiring entity. We will notify you of any such change in ownership or control of your personal data.</li>
+    </ul>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Data Security</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">We implement robust technical and organizational measures to protect your personal data from unauthorized access, alteration, disclosure, or destruction. This includes encryption, secure servers, and strict access controls. However, no data transmission over the internet or electronic storage method can be guaranteed to be 100% secure.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Your Data Protection Rights (GDPR)</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Consistent with GDPR principles, you have the following rights regarding your personal data:</p>
+    <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem;">
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right of Access:</strong> You can request a copy of the personal data we hold about you.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right to Rectification:</strong> You can request that we correct any inaccurate or incomplete personal data.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right to Erasure ('Right to be Forgotten'):</strong> You can request the deletion of your personal data under certain conditions.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right to Restriction of Processing:</strong> You can request that we restrict the processing of your personal data under certain conditions.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right to Object to Processing:</strong> You have the right to object to our processing of your personal data under certain conditions.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right to Data Portability:</strong> You can request to receive your personal data in a structured, commonly used, and machine-readable format.</li>
+        <li style="font-size: 1rem; margin-bottom: 0.75rem;"><strong>Right to Withdraw Consent:</strong> Where we rely on your consent to process your personal data, you have the right to withdraw that consent at any time.</li>
+    </ul>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">To exercise any of these rights, please contact us using the details provided below.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Cookies and Tracking Technologies</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Our site uses cookies and similar tracking technologies to enhance your browsing experience, analyze site usage, and support our marketing efforts. You have the option to accept or decline cookies through your browser settings. Please note that disabling cookies may affect the functionality of some parts of our site.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Third-Party Links</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Our website may contain links to external sites that are not operated by us. We have no control over the content and practices of these sites and cannot accept responsibility or liability for their respective privacy policies. We encourage you to review the privacy policies of any third-party sites you visit.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Children's Privacy</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">Our services are not intended for individuals under the age of 18. We do not knowingly collect personally identifiable information from children under 18. If we become aware that we have collected personal data from a child without parental consent, we will take steps to remove that information from our servers.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Changes to This Privacy Policy</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">ZephyrScribe may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. We will post any updates on this page. We encourage you to review this Privacy Policy regularly to stay informed about how we protect your information.</p>
+
+    <h3 style="font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem;">Contact Us</h3>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">ZephyrScribe</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">1613 Eastern Parkway</p>
+    <p style="font-size: 1rem; margin-bottom: 0.5rem;">New York, New York, 11233</p>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">USA</p>
+</section>
+</main>
+<footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Zephyr Scribe. All rights reserved.</p>
+      <p>
+        <a href="./privacy.html">Privacy Policy</a> | 
+        <a href="./tos.html">Terms of Service</a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="cookieConsentBanner" class="cookie-consent" style="display: none;">
+    <p>We use cookies to enhance your browsing experience and analyze our traffic. By clicking "Accept", you consent to our use of cookies.</p>
+    <button id="acceptCookies" class="cookie-consent__button">Accept</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Carousel Logic
+      const carouselTrack = document.querySelector('.carousel-track');
+      const testimonialCards = document.querySelectorAll('.testimonial-card-wrapper');
+      const navDotsContainer = document.querySelector('.carousel-nav-dots');
+      let currentIndex = 0;
+      const uniqueId = Math.random().toString(36).substring(2, 15); 
+      const consentCookieName = `consent_${uniqueId}`;
+
+      if (carouselTrack && testimonialCards.length > 0) {
+        testimonialCards.forEach((_, index) => {
+          const dot = document.createElement('span');
+          dot.classList.add('carousel-dot');
+          if (index === 0) dot.classList.add('carousel-dot--active');
+          dot.addEventListener('click', () => {
+            scrollToSlide(index);
+          });
+          navDotsContainer.appendChild(dot);
+        });
+
+        function scrollToSlide(index) {
+          carouselTrack.scrollTo({
+            left: index * carouselTrack.offsetWidth,
+            behavior: 'smooth'
+          });
+          updateDots(index);
+          currentIndex = index;
+        }
+
+        function updateDots(index) {
+          document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+            dot.classList.toggle('carousel-dot--active', i === index);
+          });
+        }
+
+        carouselTrack.addEventListener('scroll', () => {
+          const newIndex = Math.round(carouselTrack.scrollLeft / carouselTrack.offsetWidth);
+          if (newIndex !== currentIndex) {
+            updateDots(newIndex);
+            currentIndex = newIndex;
+          }
+        });
+
+        // Optional: Auto-advance (uncomment to enable)
+        // setInterval(() => {
+        //   let nextIndex = (currentIndex + 1) % testimonialCards.length;
+        //   scrollToSlide(nextIndex);
+        // }, 5000); // Change slide every 5 seconds
+      }
+
+      // Cookie Consent Logic
+      const cookieConsentBanner = document.getElementById('cookieConsentBanner');
+      const acceptCookiesButton = document.getElementById('acceptCookies');
+
+      // Check if consent has been given
+      if (localStorage.getItem(consentCookieName) !== 'accepted') {
+        cookieConsentBanner.style.display = 'flex'; // Show banner
+      }
+
+      acceptCookiesButton.addEventListener('click', function() {
+        localStorage.setItem(consentCookieName, 'accepted');
+        cookieConsentBanner.style.display = 'none'; // Hide banner
+      });
+    });
+  </script>
+</body>
+</html>
